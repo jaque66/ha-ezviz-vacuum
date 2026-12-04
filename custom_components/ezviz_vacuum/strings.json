@@ -1,0 +1,101 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "EZVIZ Robot Vacuum",
+        "description": "Sign in with the same account you use in the EZVIZ app.",
+        "data": {
+          "email": "E-mail or phone",
+          "password": "Password",
+          "url": "API server (region)"
+        },
+        "data_description": {
+          "url": "For Europe keep apiieu.ezvizlife.com."
+        }
+      },
+      "device": {
+        "title": "Choose the vacuum",
+        "data": {
+          "serial": "Device"
+        }
+      }
+    },
+    "error": {
+      "auth": "Sign-in failed – check the credentials, two-factor authentication (2FA) or the server region.",
+      "no_vacuum": "No robot vacuum was found on this account."
+    },
+    "abort": {
+      "already_configured": "This device is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Room names",
+        "description": "Assign names to the room numbers from the vacuum map. Format: 86: Kitchen, 87: Living room",
+        "data": {
+          "room_names": "Rooms (number: name)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "edge_brush_remaining": {
+        "name": "Edge brush remaining"
+      },
+      "main_brush_remaining": {
+        "name": "Main brush remaining"
+      },
+      "filter_remaining": {
+        "name": "Filter remaining"
+      },
+      "mop_remaining": {
+        "name": "Mop remaining"
+      },
+      "sensors_remaining": {
+        "name": "Sensors cleaning due in"
+      }
+    },
+    "select": {
+      "cleaning_mode": {
+        "name": "Cleaning mode",
+        "state": {
+          "sweepAndMop": "Vacuum and mop",
+          "sweepThenMop": "Vacuum, then mop",
+          "sweep": "Vacuum only",
+          "mop": "Mop only"
+        }
+      }
+    }
+  },
+  "services": {
+    "clean_rooms": {
+      "name": "Clean selected rooms",
+      "description": "Sends the vacuum to the selected rooms of the current map.",
+      "fields": {
+        "rooms": {
+          "name": "Rooms",
+          "description": "Room numbers or names set in the integration options, e.g. [86, 87] or [\"Kitchen\"]."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "command_rejected": {
+      "message": "The vacuum did not execute “{action}” – the EZVIZ cloud rejected it (code {code}). Usually the command is not possible in the current state (e.g. docked, drying the mop)."
+    },
+    "command_failed": {
+      "message": "Could not send “{action}” to the vacuum: {error}"
+    },
+    "unknown_room": {
+      "message": "Unknown room: {room}. Use a room number or a name set in the integration options."
+    },
+    "auth_failed": {
+      "message": "The EZVIZ cloud sign-in expired or the credentials are invalid – sign in again."
+    },
+    "update_failed": {
+      "message": "Could not fetch the vacuum state from the EZVIZ cloud: {error}"
+    }
+  }
+}

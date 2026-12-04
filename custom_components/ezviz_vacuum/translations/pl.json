@@ -1,0 +1,101 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Odkurzacz EZVIZ",
+        "description": "Zaloguj się tym samym kontem, którego używasz w aplikacji EZVIZ.",
+        "data": {
+          "email": "E-mail lub telefon",
+          "password": "Hasło",
+          "url": "Serwer API (region)"
+        },
+        "data_description": {
+          "url": "Dla Europy zostaw apiieu.ezvizlife.com."
+        }
+      },
+      "device": {
+        "title": "Wybierz odkurzacz",
+        "data": {
+          "serial": "Urządzenie"
+        }
+      }
+    },
+    "error": {
+      "auth": "Logowanie nieudane – sprawdź dane, weryfikację dwuetapową (2FA) albo region serwera.",
+      "no_vacuum": "Na tym koncie nie znaleziono żadnego odkurzacza."
+    },
+    "abort": {
+      "already_configured": "To urządzenie jest już dodane."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Nazwy pokoi",
+        "description": "Przypisz nazwy do numerów pokoi z mapy odkurzacza. Format: 86: Kuchnia, 87: Salon",
+        "data": {
+          "room_names": "Pokoje (numer: nazwa)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "edge_brush_remaining": {
+        "name": "Szczotka boczna – pozostało"
+      },
+      "main_brush_remaining": {
+        "name": "Szczotka główna – pozostało"
+      },
+      "filter_remaining": {
+        "name": "Filtr – pozostało"
+      },
+      "mop_remaining": {
+        "name": "Mop – pozostało"
+      },
+      "sensors_remaining": {
+        "name": "Czujniki – do czyszczenia za"
+      }
+    },
+    "select": {
+      "cleaning_mode": {
+        "name": "Tryb sprzątania",
+        "state": {
+          "sweepAndMop": "Odkurzanie i mopowanie",
+          "sweepThenMop": "Najpierw odkurzanie, potem mopowanie",
+          "sweep": "Tylko odkurzanie",
+          "mop": "Tylko mopowanie"
+        }
+      }
+    }
+  },
+  "services": {
+    "clean_rooms": {
+      "name": "Sprzątaj wybrane pokoje",
+      "description": "Wysyła odkurzacz do wybranych pokoi z aktualnej mapy.",
+      "fields": {
+        "rooms": {
+          "name": "Pokoje",
+          "description": "Numery pokoi albo nazwy ustawione w opcjach integracji, np. [86, 87] lub [\"Kuchnia\"]."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "command_rejected": {
+      "message": "Odkurzacz nie wykonał polecenia „{action}” – chmura EZVIZ odrzuciła je (kod {code}). Zwykle znaczy to, że w obecnym stanie (np. w stacji, podczas suszenia mopa) tego polecenia nie da się wykonać."
+    },
+    "command_failed": {
+      "message": "Nie udało się wysłać polecenia „{action}” do odkurzacza: {error}"
+    },
+    "unknown_room": {
+      "message": "Nieznany pokój: {room}. Podaj numer pokoju albo nazwę ustawioną w opcjach integracji."
+    },
+    "auth_failed": {
+      "message": "Logowanie do chmury EZVIZ wygasło lub dane są nieprawidłowe – zaloguj się ponownie."
+    },
+    "update_failed": {
+      "message": "Nie udało się pobrać stanu odkurzacza z chmury EZVIZ: {error}"
+    }
+  }
+}

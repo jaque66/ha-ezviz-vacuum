@@ -1,0 +1,16 @@
+{
+  "domain": "ezviz_vacuum",
+  "name": "EZVIZ Robot Vacuum",
+  "codeowners": [
+    "@jaque66"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/jaque66/ha-ezviz-vacuum",
+  "integration_type": "device",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/jaque66/ha-ezviz-vacuum/issues",
+  "requirements": [
+    "pyezvizapi>=2.7.0"
+  ],
+  "version": "0.1.0b1"
+}
