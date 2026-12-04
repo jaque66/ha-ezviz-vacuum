@@ -1,6 +1,6 @@
 # EZVIZ Robot Vacuum for Home Assistant
 
-![status](https://img.shields.io/badge/status-beta-orange) ![HACS](https://img.shields.io/badge/HACS-custom-41BDF5) ![version](https://img.shields.io/badge/version-0.1.0b1-blue)
+![status](https://img.shields.io/badge/status-beta-orange) ![HACS](https://img.shields.io/badge/HACS-custom-41BDF5) ![version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjaque66%2Fha-ezviz-vacuum%2Fmain%2Fcustom_components%2Fezviz_vacuum%2Fmanifest.json&query=%24.version&label=version&color=0078b8)
 
 > **Beta.** Tested on one device (EZVIZ RS2) with the EU cloud. Other EZVIZ robot vacuums that use the same `SweepingRobot` cloud resource should work, but they have not been checked yet. Please report results in [Issues](https://github.com/jaque66/ha-ezviz-vacuum/issues).
 
