@@ -1,17 +1,20 @@
 """Config flow: login EZVIZ -> wybor odkurzacza."""
 from __future__ import annotations
 
+import logging
 from typing import Any
 
 import voluptuous as vol
 from homeassistant.config_entries import ConfigEntry, ConfigFlow, ConfigFlowResult, OptionsFlow
 from homeassistant.const import CONF_EMAIL, CONF_PASSWORD
-from pyezvizapi.exceptions import EzvizAuthVerificationCode, PyEzvizError
+from pyezvizapi.exceptions import DeviceException, EzvizAuthVerificationCode, PyEzvizError
 
 from .api import EzvizVacuumApi
 from .const import (
     CONF_CAM_KEY, CONF_LIVE_SUBSTREAM, CONF_ROOM_NAMES, CONF_SERIAL, CONF_URL, DEFAULT_URL, DOMAIN,
 )
+
+_LOGGER = logging.getLogger(__name__)
 
 
 class EzvizVacuumConfigFlow(ConfigFlow, domain=DOMAIN):
@@ -70,11 +73,20 @@ class EzvizVacuumOptionsFlow(OptionsFlow):
 
     async def async_step_init(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         errors: dict[str, str] = {}
+        detail = ""
         entry = self.config_entry
         if user_input is not None:
             code = (user_input.get("verification_code") or "").strip()
             send_code = bool(user_input.get("send_code"))
-            if code or send_code:
+            manual = (user_input.get("cam_key_manual") or "").strip()
+            if manual:
+                # klucz obrazu = kod weryfikacyjny z naklejki urzadzenia (zwykle 6 wielkich liter)
+                if not 4 <= len(manual) <= 64 or " " in manual:
+                    errors["base"] = "bad_manual_key"
+                else:
+                    self.hass.data[DOMAIN][entry.entry_id].api.cam_key = manual
+                    self.hass.config_entries.async_update_entry(entry, data={**entry.data, CONF_CAM_KEY: manual})
+            elif code or send_code:
                 api = self.hass.data[DOMAIN][entry.entry_id].api
                 try:
                     key = await self.hass.async_add_executor_job(
@@ -82,8 +94,14 @@ class EzvizVacuumOptionsFlow(OptionsFlow):
                     )
                 except EzvizAuthVerificationCode:
                     errors["base"] = "code_sent" if not code else "bad_code"
-                except PyEzvizError:
+                except DeviceException as err:
+                    _LOGGER.warning("Klucz kamery: robot nieosiagalny: %s", err)
+                    errors["base"] = "device_offline"
+                except PyEzvizError as err:
+                    # prawdziwa przyczyna z chmury EZVIZ - w logu i w komunikacie formularza
+                    _LOGGER.warning("Nie udalo sie pobrac klucza kamery: %s", err)
                     errors["base"] = "key_failed"
+                    detail = str(err)[:200]
                 else:
                     api.cam_key = key
                     self.hass.config_entries.async_update_entry(
@@ -104,9 +122,11 @@ class EzvizVacuumOptionsFlow(OptionsFlow):
                 vol.Optional(CONF_LIVE_SUBSTREAM, default=opts.get(CONF_LIVE_SUBSTREAM, False)): bool,
                 vol.Optional("send_code", default=False): bool,
                 vol.Optional("verification_code", default=""): str,
+                vol.Optional("cam_key_manual", default=""): str,
             }),
             errors=errors,
             description_placeholders={
-                "key_status": "✓" if entry.data.get(CONF_CAM_KEY) else "✗"
+                "key_status": "✓" if entry.data.get(CONF_CAM_KEY) else "✗",
+                "error_detail": detail or "-",
             },
         )

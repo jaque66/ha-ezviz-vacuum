@@ -29,19 +29,22 @@
     "step": {
       "init": {
         "title": "Options",
-        "description": "Room names: `86: Kitchen, 87: Living room`.\n\nThe live camera view needs a one-time key from EZVIZ (key saved: {key_status}). Tick “Send verification code by email” and submit; when the email arrives, enter the code in “Code from email” and submit again.",
+        "description": "Room names: `86: Kitchen, 87: Living room`.\n\nThe live camera view needs a one-time key from EZVIZ (key saved: {key_status}). Tick “Send verification code by email” and submit; when the email arrives, enter the code in “Code from email” and submit again.\n\nInstead of the email code you can enter the camera key directly: it is the verification code printed on the robot label (usually 6 capital letters).",
         "data": {
           "room_names": "Rooms (number: name)",
           "live_substream": "Live substream (lighter picture)",
           "send_code": "Send verification code by email",
-          "verification_code": "Code from email (live view)"
+          "verification_code": "Code from email (live view)",
+          "cam_key_manual": "Camera key entered manually (verification code from the robot label)"
         }
       }
     },
     "error": {
       "code_sent": "Code sent by email. Enter it in “Code from email” and submit.",
       "bad_code": "The code is wrong or has expired. Send a new code.",
-      "key_failed": "Could not fetch the camera key."
+      "key_failed": "Could not fetch the camera key. EZVIZ response: {error_detail}. You can enter the key manually – it is the verification code (usually 6 capital letters) on the robot or box label.",
+      "device_offline": "The robot is not reachable by the EZVIZ cloud. Wake it up (e.g. lift it off the dock and put it back) and try again.",
+      "bad_manual_key": "Invalid key – enter the verification code from the label without spaces."
     }
   },
   "entity": {

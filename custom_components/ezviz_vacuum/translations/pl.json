@@ -29,19 +29,22 @@
     "step": {
       "init": {
         "title": "Opcje",
-        "description": "Nazwy pokoi: `86: Kuchnia, 87: Salon`.\n\nPodgląd na żywo z kamery wymaga jednorazowego klucza od EZVIZ (klucz zapisany: {key_status}). Zaznacz „Wyślij kod weryfikacyjny na e-mail” i zatwierdź, a gdy przyjdzie wiadomość, wpisz kod w polu „Kod z e-maila” i zatwierdź ponownie.",
+        "description": "Nazwy pokoi: `86: Kuchnia, 87: Salon`.\n\nPodgląd na żywo z kamery wymaga jednorazowego klucza od EZVIZ (klucz zapisany: {key_status}). Zaznacz „Wyślij kod weryfikacyjny na e-mail” i zatwierdź, a gdy przyjdzie wiadomość, wpisz kod w polu „Kod z e-maila” i zatwierdź ponownie.\n\nZamiast kodu z e-maila możesz od razu wpisać klucz kamery: to kod weryfikacyjny wydrukowany na naklejce robota (zwykle 6 wielkich liter).",
         "data": {
           "room_names": "Pokoje (numer: nazwa)",
           "live_substream": "Podstrumień na żywo (lżejszy obraz)",
           "send_code": "Wyślij kod weryfikacyjny na e-mail",
-          "verification_code": "Kod z e-maila (podgląd na żywo)"
+          "verification_code": "Kod z e-maila (podgląd na żywo)",
+          "cam_key_manual": "Klucz kamery wpisany ręcznie (kod weryfikacyjny z naklejki na robocie)"
         }
       }
     },
     "error": {
       "code_sent": "Kod wysłany na e-mail. Wpisz go w polu „Kod z e-maila” i zatwierdź.",
       "bad_code": "Kod jest nieprawidłowy albo wygasł. Wyślij nowy kod.",
-      "key_failed": "Nie udało się pobrać klucza kamery."
+      "key_failed": "Nie udało się pobrać klucza kamery. Odpowiedź EZVIZ: {error_detail}. Możesz wpisać klucz ręcznie – to kod weryfikacyjny (zwykle 6 wielkich liter) z naklejki na robocie lub na opakowaniu.",
+      "device_offline": "Robot jest nieosiągalny dla chmury EZVIZ. Wybudź go (np. zdejmij ze stacji i włóż z powrotem) i spróbuj ponownie.",
+      "bad_manual_key": "Nieprawidłowy klucz – wpisz kod weryfikacyjny z naklejki bez spacji."
     }
   },
   "entity": {
