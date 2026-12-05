@@ -28,12 +28,20 @@
   "options": {
     "step": {
       "init": {
-        "title": "Room names",
-        "description": "Assign names to room numbers. Format: 86: Kitchen, 87: Living room",
+        "title": "Options",
+        "description": "Room names: `86: Kitchen, 87: Living room`.\n\nThe live camera view needs a one-time key from EZVIZ (key saved: {key_status}). Tick “Send verification code by email” and submit; when the email arrives, enter the code in “Code from email” and submit again.",
         "data": {
-          "room_names": "Rooms (number: name)"
+          "room_names": "Rooms (number: name)",
+          "live_substream": "Live substream (lighter picture)",
+          "send_code": "Send verification code by email",
+          "verification_code": "Code from email (live view)"
         }
       }
+    },
+    "error": {
+      "code_sent": "Code sent by email. Enter it in “Code from email” and submit.",
+      "bad_code": "The code is wrong or has expired. Send a new code.",
+      "key_failed": "Could not fetch the camera key."
     }
   },
   "entity": {
@@ -172,6 +180,11 @@
     "number": {
       "clean_passes": {
         "name": "Cleaning passes"
+      }
+    },
+    "camera": {
+      "camera": {
+        "name": "Camera"
       }
     }
   },

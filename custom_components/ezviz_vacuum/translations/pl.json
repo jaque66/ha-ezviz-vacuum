@@ -28,12 +28,20 @@
   "options": {
     "step": {
       "init": {
-        "title": "Nazwy pokoi",
-        "description": "Przypisz nazwy do numerów pokoi. Format: 86: Kuchnia, 87: Salon",
+        "title": "Opcje",
+        "description": "Nazwy pokoi: `86: Kuchnia, 87: Salon`.\n\nPodgląd na żywo z kamery wymaga jednorazowego klucza od EZVIZ (klucz zapisany: {key_status}). Zaznacz „Wyślij kod weryfikacyjny na e-mail” i zatwierdź, a gdy przyjdzie wiadomość, wpisz kod w polu „Kod z e-maila” i zatwierdź ponownie.",
         "data": {
-          "room_names": "Pokoje (numer: nazwa)"
+          "room_names": "Pokoje (numer: nazwa)",
+          "live_substream": "Podstrumień na żywo (lżejszy obraz)",
+          "send_code": "Wyślij kod weryfikacyjny na e-mail",
+          "verification_code": "Kod z e-maila (podgląd na żywo)"
         }
       }
+    },
+    "error": {
+      "code_sent": "Kod wysłany na e-mail. Wpisz go w polu „Kod z e-maila” i zatwierdź.",
+      "bad_code": "Kod jest nieprawidłowy albo wygasł. Wyślij nowy kod.",
+      "key_failed": "Nie udało się pobrać klucza kamery."
     }
   },
   "entity": {
@@ -172,6 +180,11 @@
     "number": {
       "clean_passes": {
         "name": "Liczba przejść"
+      }
+    },
+    "camera": {
+      "camera": {
+        "name": "Kamera"
       }
     }
   },

@@ -1,6 +1,7 @@
 """Cienka, synchroniczna warstwa nad pyezvizapi dla odkurzacza RS2."""
 from __future__ import annotations
 
+import io
 import logging
 from typing import Any
 
@@ -15,9 +16,14 @@ _LOGGER = logging.getLogger(__name__)
 class EzvizVacuumApi:
     """Operacje blokujace - wolac przez hass.async_add_executor_job."""
 
-    def __init__(self, email: str, password: str, url: str, serial: str | None) -> None:
+    def __init__(
+        self, email: str, password: str, url: str, serial: str | None,
+        cam_key: str | None = None, substream: bool = False,
+    ) -> None:
         self._email, self._password, self._url = email, password, url
         self.serial = serial
+        self.cam_key = cam_key
+        self.substream = substream
         self.client = EzvizClient(email, password, url)
         self._logged_in = False
 
@@ -133,4 +139,30 @@ class EzvizVacuumApi:
         self._action(
             "SweeperMapMgr", "SetCleanTimesOfStdClean",
             {"mapID": self._active_map_id(), "cleanTimes": int(times)},
+        )
+
+    def snapshot(self) -> bytes:
+        """Zdjecie z kamery robota (capture + pobranie, jak polecenie `save image`)."""
+        self._ensure()
+        buf = io.BytesIO()
+        self.client.save_image(self.serial, buf, channel=1)
+        return buf.getvalue()
+
+    def fetch_cam_key(self, code: str | None = None) -> str:
+        """Klucz obrazu kamery. Bez kodu serwer wysyla mail z kodem (EzvizAuthVerificationCode)."""
+        self._ensure()
+        key = self.client.get_cam_key(self.serial, code)
+        return str(key)
+
+    def open_live(self, ffmpeg_path: str):
+        """Otwiera strumien MPEG-TS na zywo (blokujacy odczyt: .read(), .close())."""
+        from pyezvizapi.streaming.capture import AutoClipSource
+        from pyezvizapi.streaming.live import open_live_mpegts_stream
+
+        self._ensure()
+        return open_live_mpegts_stream(
+            self.client, self.serial, channel=1, ffmpeg_path=ffmpeg_path,
+            source=AutoClipSource(mode="cloud", timeout=20.0),
+            media_key=self.cam_key,
+            cloud_stream_index=2 if self.substream else 1,
         )

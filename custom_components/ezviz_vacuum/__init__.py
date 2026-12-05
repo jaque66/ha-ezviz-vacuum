@@ -14,10 +14,13 @@ from pyezvizapi.exceptions import (
 )
 
 from .api import EzvizVacuumApi
-from .const import CONF_SERIAL, CONF_URL, DOMAIN, SCAN_INTERVAL_SECONDS
+from .const import (
+    CONF_CAM_KEY, CONF_LIVE_SUBSTREAM, CONF_SERIAL, CONF_URL, DOMAIN, SCAN_INTERVAL_SECONDS,
+)
+from .live import EzvizLiveView
 
 _LOGGER = logging.getLogger(__name__)
-PLATFORMS = [Platform.VACUUM, Platform.SENSOR, Platform.SELECT, Platform.NUMBER]
+PLATFORMS = [Platform.VACUUM, Platform.SENSOR, Platform.SELECT, Platform.NUMBER, Platform.CAMERA]
 
 
 class EzvizVacuumCoordinator(DataUpdateCoordinator):
@@ -41,10 +44,15 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     api = EzvizVacuumApi(
         entry.data[CONF_EMAIL], entry.data[CONF_PASSWORD],
         entry.data[CONF_URL], entry.data[CONF_SERIAL],
+        cam_key=entry.data.get(CONF_CAM_KEY),
+        substream=bool(entry.options.get(CONF_LIVE_SUBSTREAM, False)),
     )
     coordinator = EzvizVacuumCoordinator(hass, api)
     await coordinator.async_config_entry_first_refresh()
     hass.data.setdefault(DOMAIN, {})[entry.entry_id] = coordinator
+    if not hass.data[DOMAIN].get("_view"):
+        hass.http.register_view(EzvizLiveView(hass))
+        hass.data[DOMAIN]["_view"] = True
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     entry.async_on_unload(entry.add_update_listener(_reload))
     return True
@@ -56,5 +64,5 @@ async def _reload(hass: HomeAssistant, entry: ConfigEntry) -> None:
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     if ok := await hass.config_entries.async_unload_platforms(entry, PLATFORMS):
-        hass.data[DOMAIN].pop(entry.entry_id)
+        hass.data[DOMAIN].pop(entry.entry_id, None)
     return ok

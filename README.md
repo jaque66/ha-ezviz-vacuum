@@ -15,6 +15,7 @@ Custom integration that controls EZVIZ robot vacuums through the EZVIZ cloud (li
 - `select`: cleaning mode (vacuum and mop, vacuum then mop, vacuum only, mop only), suction power (quiet / normal / strong / super), mopping water level (low / middle / high).
 - `number`: number of cleaning passes (1–3).
 - Error sensor (enum, translated) — easy to use in automations and notifications.
+- `camera`: snapshot from the robot camera (refreshed at most every 30 s, taken in the background because the EZVIZ cloud often needs more than 10 s). Live view after saving the camera key once in the integration options (verification code sent by EZVIZ by email); optional lighter substream.
 - Sensors: battery, remaining life of the edge brush, main brush, filter and mop, sensor cleaning reminder.
 - Service `ezviz_vacuum.clean_rooms`: clean selected rooms by number or by your own name.
 - Room names set in the integration options (`86: Kitchen, 87: Living room`).
@@ -56,6 +57,7 @@ data:
 
 - Cloud only (no local control); commands may take a few seconds.
 - No map image yet — only the room list from the map.
+- The live view uses one connection per robot and needs the `stream` and `ffmpeg` integrations (loaded automatically).
 - The cloud rejects some commands in certain states (e.g. while the mop is drying); the integration then shows a clear message.
 
 ## Credits & license
@@ -77,6 +79,7 @@ Integracja do sterowania odkurzaczami EZVIZ przez chmurę EZVIZ (biblioteka [pyE
 - `select`: tryb sprzątania (odkurzanie i mopowanie, najpierw odkurzanie potem mopowanie, tylko odkurzanie, tylko mopowanie), moc ssania (cicho / standard / mocno / super), ilość wody do mopowania (mała / średnia / duża).
 - `number`: liczba przejść (1–3).
 - Czujnik błędu (lista wartości, przetłumaczony) – wygodny w automatyzacjach i powiadomieniach.
+- `camera`: zdjęcie z kamery robota (odświeżane najwyżej co 30 s, robione w tle, bo chmura EZVIZ często potrzebuje ponad 10 s). Podgląd na żywo po jednorazowym zapisaniu klucza kamery w opcjach integracji (kod weryfikacyjny EZVIZ wysyła e-mailem); opcjonalnie lżejszy podstrumień.
 - Czujniki: bateria, pozostały czas szczotki bocznej, głównej, filtra i mopa, przypomnienie o czyszczeniu czujników.
 - Usługa `ezviz_vacuum.clean_rooms`: sprzątanie wybranych pokoi po numerze lub własnej nazwie.
 - Nazwy pokoi ustawiane w opcjach integracji (`86: Kuchnia, 87: Salon`).

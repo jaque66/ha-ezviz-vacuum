@@ -31,3 +31,6 @@ CONF_ROOM_NAMES = "room_names"
 
 FAN_MODES = ["quiet", "normal", "strong", "super"]
 WATER_LEVELS = ["low", "middle", "high"]
+
+CONF_CAM_KEY = "cam_key"
+CONF_LIVE_SUBSTREAM = "live_substream"

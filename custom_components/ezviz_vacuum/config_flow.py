@@ -6,10 +6,12 @@ from typing import Any
 import voluptuous as vol
 from homeassistant.config_entries import ConfigEntry, ConfigFlow, ConfigFlowResult, OptionsFlow
 from homeassistant.const import CONF_EMAIL, CONF_PASSWORD
-from pyezvizapi.exceptions import PyEzvizError
+from pyezvizapi.exceptions import EzvizAuthVerificationCode, PyEzvizError
 
 from .api import EzvizVacuumApi
-from .const import CONF_ROOM_NAMES, CONF_SERIAL, CONF_URL, DEFAULT_URL, DOMAIN
+from .const import (
+    CONF_CAM_KEY, CONF_LIVE_SUBSTREAM, CONF_ROOM_NAMES, CONF_SERIAL, CONF_URL, DEFAULT_URL, DOMAIN,
+)
 
 
 class EzvizVacuumConfigFlow(ConfigFlow, domain=DOMAIN):
@@ -64,11 +66,47 @@ class EzvizVacuumConfigFlow(ConfigFlow, domain=DOMAIN):
 
 
 class EzvizVacuumOptionsFlow(OptionsFlow):
+    """Nazwy pokoi, podstrumien oraz jednorazowe pobranie klucza do podgladu na zywo."""
+
     async def async_step_init(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        errors: dict[str, str] = {}
+        entry = self.config_entry
         if user_input is not None:
-            return self.async_create_entry(data=user_input)
-        current = self.config_entry.options.get(CONF_ROOM_NAMES, "")
+            code = (user_input.get("verification_code") or "").strip()
+            send_code = bool(user_input.get("send_code"))
+            if code or send_code:
+                api = self.hass.data[DOMAIN][entry.entry_id].api
+                try:
+                    key = await self.hass.async_add_executor_job(
+                        api.fetch_cam_key, code or None
+                    )
+                except EzvizAuthVerificationCode:
+                    errors["base"] = "code_sent" if not code else "bad_code"
+                except PyEzvizError:
+                    errors["base"] = "key_failed"
+                else:
+                    api.cam_key = key
+                    self.hass.config_entries.async_update_entry(
+                        entry, data={**entry.data, CONF_CAM_KEY: key}
+                    )
+            if not errors:
+                return self.async_create_entry(
+                    data={
+                        CONF_ROOM_NAMES: user_input.get(CONF_ROOM_NAMES, ""),
+                        CONF_LIVE_SUBSTREAM: bool(user_input.get(CONF_LIVE_SUBSTREAM)),
+                    }
+                )
+        opts = entry.options
         return self.async_show_form(
             step_id="init",
-            data_schema=vol.Schema({vol.Optional(CONF_ROOM_NAMES, default=current): str}),
+            data_schema=vol.Schema({
+                vol.Optional(CONF_ROOM_NAMES, default=opts.get(CONF_ROOM_NAMES, "")): str,
+                vol.Optional(CONF_LIVE_SUBSTREAM, default=opts.get(CONF_LIVE_SUBSTREAM, False)): bool,
+                vol.Optional("send_code", default=False): bool,
+                vol.Optional("verification_code", default=""): str,
+            }),
+            errors=errors,
+            description_placeholders={
+                "key_status": "✓" if entry.data.get(CONF_CAM_KEY) else "✗"
+            },
         )
