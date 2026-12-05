@@ -17,7 +17,7 @@ from .api import EzvizVacuumApi
 from .const import CONF_SERIAL, CONF_URL, DOMAIN, SCAN_INTERVAL_SECONDS
 
 _LOGGER = logging.getLogger(__name__)
-PLATFORMS = [Platform.VACUUM, Platform.SENSOR, Platform.SELECT]
+PLATFORMS = [Platform.VACUUM, Platform.SENSOR, Platform.SELECT, Platform.NUMBER]
 
 
 class EzvizVacuumCoordinator(DataUpdateCoordinator):

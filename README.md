@@ -11,8 +11,10 @@ Custom integration that controls EZVIZ robot vacuums through the EZVIZ cloud (li
 ## Features
 
 - `vacuum` entity: start, pause / resume, stop, return to dock, locate; states cleaning / paused / returning / docked / error.
-- Attributes: current task, error code with a readable description (`exception` — currently in Polish, `exception_code`), rooms from the current map.
-- `select`: cleaning mode (vacuum and mop, vacuum then mop, vacuum only, mop only).
+- Attributes: current task, error code (`exception`) with a description in the Home Assistant language (`error`, ~80 known codes in Polish and English), rooms from the current map.
+- `select`: cleaning mode (vacuum and mop, vacuum then mop, vacuum only, mop only), suction power (quiet / normal / strong / super), mopping water level (low / middle / high).
+- `number`: number of cleaning passes (1–3).
+- Error sensor (enum, translated) — easy to use in automations and notifications.
 - Sensors: battery, remaining life of the edge brush, main brush, filter and mop, sensor cleaning reminder.
 - Service `ezviz_vacuum.clean_rooms`: clean selected rooms by number or by your own name.
 - Room names set in the integration options (`86: Kitchen, 87: Living room`).
@@ -71,8 +73,10 @@ Integracja do sterowania odkurzaczami EZVIZ przez chmurę EZVIZ (biblioteka [pyE
 ### Funkcje
 
 - Encja `vacuum`: start, pauza / wznowienie, stop, powrót do stacji, znajdź; stany sprzątanie / pauza / powrót / w stacji / błąd.
-- Atrybuty: bieżące zadanie, kod błędu z opisem po polsku (`exception`, `exception_code`), pokoje z aktualnej mapy.
-- `select`: tryb sprzątania (odkurzanie i mopowanie, najpierw odkurzanie potem mopowanie, tylko odkurzanie, tylko mopowanie).
+- Atrybuty: bieżące zadanie, kod błędu (`exception`) z opisem w języku Home Assistanta (`error`, ok. 80 znanych kodów po polsku i angielsku), pokoje z aktualnej mapy.
+- `select`: tryb sprzątania (odkurzanie i mopowanie, najpierw odkurzanie potem mopowanie, tylko odkurzanie, tylko mopowanie), moc ssania (cicho / standard / mocno / super), ilość wody do mopowania (mała / średnia / duża).
+- `number`: liczba przejść (1–3).
+- Czujnik błędu (lista wartości, przetłumaczony) – wygodny w automatyzacjach i powiadomieniach.
 - Czujniki: bateria, pozostały czas szczotki bocznej, głównej, filtra i mopa, przypomnienie o czyszczeniu czujników.
 - Usługa `ezviz_vacuum.clean_rooms`: sprzątanie wybranych pokoi po numerze lub własnej nazwie.
 - Nazwy pokoi ustawiane w opcjach integracji (`86: Kuchnia, 87: Salon`).

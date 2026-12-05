@@ -106,3 +106,31 @@ class EzvizVacuumApi:
         self._action(
             "SweeperCleanTask", "StartRegionClean", {"mapID": map_id, "region": region}
         )
+
+    def _active_map_id(self, feature: dict | None = None) -> int:
+        if feature is None:
+            feature = self.fetch_state()["feature"]
+        maps = feature.get("SweeperMapMgr", {}).get("MapBasicProperty", [])
+        used = [m for m in maps if m.get("inUse")]
+        return int((used or maps or [{"mapID": 0}])[0]["mapID"])
+
+    def set_fan_mode(self, mode: str) -> None:
+        """quiet | normal | strong | super (ustawienie standardowego sprzatania)."""
+        self._action(
+            "SweeperMapMgr", "SetFanModeOfStdClean",
+            {"mapID": self._active_map_id(), "fanMode": mode},
+        )
+
+    def set_water_quantity(self, level: str) -> None:
+        """low | middle | high."""
+        self._action(
+            "SweeperMapMgr", "SetWaterQuantityOfStdClean",
+            {"mapID": self._active_map_id(), "waterQuantity": level},
+        )
+
+    def set_clean_times(self, times: int) -> None:
+        """Liczba przejsc (standardowe sprzatanie)."""
+        self._action(
+            "SweeperMapMgr", "SetCleanTimesOfStdClean",
+            {"mapID": self._active_map_id(), "cleanTimes": int(times)},
+        )

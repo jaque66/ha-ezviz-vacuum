@@ -2,37 +2,34 @@
   "config": {
     "step": {
       "user": {
-        "title": "EZVIZ Robot Vacuum",
-        "description": "Sign in with the same account you use in the EZVIZ app.",
+        "title": "EZVIZ – robot sprzątający",
+        "description": "Sign in with your EZVIZ account (ideally a separate account the robot is shared with).",
         "data": {
-          "email": "E-mail or phone",
+          "email": "Email or phone",
           "password": "Password",
           "url": "API server (region)"
-        },
-        "data_description": {
-          "url": "For Europe keep apiieu.ezvizlife.com."
         }
       },
       "device": {
-        "title": "Choose the vacuum",
+        "title": "Choose the robot",
         "data": {
           "serial": "Device"
         }
       }
     },
     "error": {
-      "auth": "Sign-in failed – check the credentials, two-factor authentication (2FA) or the server region.",
-      "no_vacuum": "No robot vacuum was found on this account."
+      "auth": "Login failed (wrong credentials, two-step verification or wrong region).",
+      "no_vacuum": "No robot vacuum found on this account."
     },
     "abort": {
-      "already_configured": "This device is already configured."
+      "already_configured": "This device is already added."
     }
   },
   "options": {
     "step": {
       "init": {
         "title": "Room names",
-        "description": "Assign names to the room numbers from the vacuum map. Format: 86: Kitchen, 87: Living room",
+        "description": "Assign names to room numbers. Format: 86: Kitchen, 87: Living room",
         "data": {
           "room_names": "Rooms (number: name)"
         }
@@ -41,42 +38,151 @@
   },
   "entity": {
     "sensor": {
-      "edge_brush_remaining": {
-        "name": "Edge brush remaining"
+      "edge_brush": {
+        "name": "Side brush remaining"
       },
-      "main_brush_remaining": {
+      "main_brush": {
         "name": "Main brush remaining"
       },
-      "filter_remaining": {
+      "filter": {
         "name": "Filter remaining"
       },
-      "mop_remaining": {
+      "mop": {
         "name": "Mop remaining"
       },
-      "sensors_remaining": {
-        "name": "Sensors cleaning due in"
+      "sensors": {
+        "name": "Sensors remaining"
+      },
+      "error": {
+        "name": "Error",
+        "state": {
+          "none": "No error",
+          "unknown": "Unknown error",
+          "cr_six_axis_gyro_init_err": "Six-axis gyroscope initialization failed",
+          "cr_lidar_init_err": "Lidar initialization failed",
+          "cr_lidar_read_err": "Lidar data error",
+          "cr_line_laser_lf_init_err": "Line laser (front left) initialization failed",
+          "cr_line_laser_lf_read_err": "Line laser (front left) data error",
+          "cr_line_laser_rf_init_err": "Line laser (front right) initialization failed",
+          "cr_line_laser_rf_read_err": "Line laser (front right) data error",
+          "cr_line_laser_r_init_err": "Line laser (right side) initialization failed",
+          "cr_line_laser_r_read_err": "Line laser (right side) data error",
+          "cr_imu_init_err": "IMU initialization error",
+          "cr_imu_read_err": "IMU data error",
+          "cr_imu_not_calib": "IMU not calibrated",
+          "cr_bat_not_calib": "Battery voltage not calibrated",
+          "cr_material_init_err": "Floor material sensor initialization failed",
+          "cr_material_read_err": "Floor material sensor data error",
+          "cr_camera_init_err": "RGB camera initialization failed",
+          "cr_camera_read_err": "RGB camera stream error",
+          "cr_usart_err": "Serial (USART) communication error",
+          "cr_spi_err": "SPI communication error",
+          "cr_memory_err": "Memory allocation failed",
+          "cr_app_err": "Software error",
+          "cr_voltameter_init_err": "Battery gauge initialization error",
+          "cr_voltameter_read_err": "Battery gauge read error",
+          "cr_bat_high_temp_in": "Battery too hot while charging",
+          "cr_bat_low_temp_in": "Battery too cold while charging",
+          "cr_bat_high_temp_out": "Battery too hot while discharging",
+          "cr_bat_low_temp_out": "Battery too cold while discharging",
+          "cr_dock_solenoid_valve_err": "Dock solenoid valve fault",
+          "cr_dock_heater_err": "Dock heater fault",
+          "cr_dock_electromagnet_err": "Dock electromagnet fault",
+          "cr_six_gyro_calib_err": "Gyroscope calibration failed",
+          "cr_rtc_err": "RTC error",
+          "cr_mop_install_err": "Mop pad failed to install",
+          "cr_mop_uninstall_err": "Mop pad failed to detach",
+          "cr_dock_tray_motor_stall": "Dock tray motor stalled",
+          "cr_water_box_pump_stall": "Robot water tank pump stalled",
+          "cr_dock_water_pump_stall": "Dock refill pump stalled",
+          "cr_dock_clean_pump_stall": "Dock cleaning pump stalled",
+          "cr_dock_dirty_pump_stall": "Dock dirty water pump stalled",
+          "cr_dock_dry_fan_stall": "Dock drying fan fault",
+          "cr_dock_pump_sewage_fail": "Dock failed to pump out dirty water",
+          "cr_dock_app_err": "Dock software error",
+          "cr_fan_over_current": "Suction fan overcurrent",
+          "cr_water_box_comm_err": "Water tank communication error",
+          "cr_mop_motor_over_heat": "Mop motor overheated",
+          "cr_mop_motor_over_current": "Mop motor overcurrent",
+          "cr_mop_motor_over_speed": "Mop motor speed deviation exceeded",
+          "cr_mop_try_overload": "Mop pad overloaded",
+          "cr_mop_try_lock": "Mop pad stuck",
+          "cr_edge_brush_trapped": "Side brush is tangled",
+          "cr_roll_brush_twine": "Main brush is tangled",
+          "cr_roll_brush_up_stuck": "Main brush stuck in raised position",
+          "cr_roll_brush_down_stuck": "Main brush stuck in lowered position",
+          "cr_wheel_trapped": "Drive wheel is tangled",
+          "cr_mop_motor_stall": "Mop motor stalled (tangled)",
+          "cr_dust_box_or_bag_unset": "Dust bin or bag not installed",
+          "cr_wheel_suspended": "Drive wheel lifted",
+          "cr_dust_box_uncover": "Dust bin cover open",
+          "cr_roll_brush_unsetup": "Main brush not installed",
+          "cr_clean_water_box_unsetup": "Clean water tank not installed",
+          "cr_clean_water_box_empty": "Clean water tank is empty",
+          "cr_clean_water_box_low": "Clean water tank is low",
+          "cr_dirty_water_box_unsetup": "Dirty water tank not installed",
+          "cr_dirty_water_box_full": "Dirty water tank is full",
+          "cr_collision_bar_err": "Bumper fault",
+          "cr_virtual_bump_err": "Virtual bump error",
+          "cr_lidar_shield_err": "Lidar cover fault",
+          "cr_cliff_err": "Cliff sensor dirty",
+          "cr_mop_try_drop": "Mop pad fell off",
+          "cr_right_lidar_cover": "Side sensor blocked",
+          "cr_lidar_cover_err": "Lidar blocked",
+          "cr_mic_init_err": "Microphone initialization failed",
+          "cr_mic_read_err": "Microphone data error",
+          "cr_voice_read_write_err": "Voice module read/write error",
+          "cr_trapped": "Robot is stuck",
+          "cr_fail_to_return_dock": "Failed to return to dock",
+          "cr_location_failure": "Relocalization failed",
+          "cr_dock_comm_err": "Dock communication error",
+          "cr_all_water_box_unsetup": "Both water tanks not installed",
+          "cr_dock_pair_err": "Failed to pair robot with dock"
+        }
       }
     },
     "select": {
-      "cleaning_mode": {
+      "sweep_mop_mode": {
         "name": "Cleaning mode",
         "state": {
-          "sweepAndMop": "Vacuum and mop",
-          "sweepThenMop": "Vacuum, then mop",
-          "sweep": "Vacuum only",
+          "sweep_and_mop": "Sweep and mop together",
+          "sweep_then_mop": "Sweep, then mop",
+          "sweep": "Sweep only",
           "mop": "Mop only"
         }
+      },
+      "fan_mode": {
+        "name": "Suction power",
+        "state": {
+          "quiet": "Quiet",
+          "normal": "Standard",
+          "strong": "Strong",
+          "super": "Max"
+        }
+      },
+      "water_level": {
+        "name": "Mop water level",
+        "state": {
+          "low": "Low",
+          "middle": "Medium",
+          "high": "High"
+        }
+      }
+    },
+    "number": {
+      "clean_passes": {
+        "name": "Cleaning passes"
       }
     }
   },
   "services": {
     "clean_rooms": {
-      "name": "Clean selected rooms",
-      "description": "Sends the vacuum to the selected rooms of the current map.",
+      "name": "Clean rooms",
+      "description": "Starts cleaning the selected rooms (numbers or names from the integration options).",
       "fields": {
         "rooms": {
           "name": "Rooms",
-          "description": "Room numbers or names set in the integration options, e.g. [86, 87] or [\"Kitchen\"]."
+          "description": "List of room numbers or names, e.g. [86, 87] or [\"Kitchen\"]."
         }
       }
     }

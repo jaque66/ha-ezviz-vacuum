@@ -2,27 +2,24 @@
   "config": {
     "step": {
       "user": {
-        "title": "Odkurzacz EZVIZ",
-        "description": "Zaloguj się tym samym kontem, którego używasz w aplikacji EZVIZ.",
+        "title": "EZVIZ – robot sprzątający",
+        "description": "Zaloguj się kontem EZVIZ (najlepiej osobnym kontem z udostępnionym robotem).",
         "data": {
           "email": "E-mail lub telefon",
           "password": "Hasło",
           "url": "Serwer API (region)"
-        },
-        "data_description": {
-          "url": "Dla Europy zostaw apiieu.ezvizlife.com."
         }
       },
       "device": {
-        "title": "Wybierz odkurzacz",
+        "title": "Wybierz robota",
         "data": {
           "serial": "Urządzenie"
         }
       }
     },
     "error": {
-      "auth": "Logowanie nieudane – sprawdź dane, weryfikację dwuetapową (2FA) albo region serwera.",
-      "no_vacuum": "Na tym koncie nie znaleziono żadnego odkurzacza."
+      "auth": "Logowanie nieudane (złe dane, weryfikacja dwuetapowa lub zły region).",
+      "no_vacuum": "Na koncie nie znaleziono robota sprzątającego."
     },
     "abort": {
       "already_configured": "To urządzenie jest już dodane."
@@ -32,7 +29,7 @@
     "step": {
       "init": {
         "title": "Nazwy pokoi",
-        "description": "Przypisz nazwy do numerów pokoi z mapy odkurzacza. Format: 86: Kuchnia, 87: Salon",
+        "description": "Przypisz nazwy do numerów pokoi. Format: 86: Kuchnia, 87: Salon",
         "data": {
           "room_names": "Pokoje (numer: nazwa)"
         }
@@ -41,42 +38,151 @@
   },
   "entity": {
     "sensor": {
-      "edge_brush_remaining": {
-        "name": "Szczotka boczna – pozostało"
+      "edge_brush": {
+        "name": "Szczotka boczna – pozostały czas"
       },
-      "main_brush_remaining": {
-        "name": "Szczotka główna – pozostało"
+      "main_brush": {
+        "name": "Szczotka główna – pozostały czas"
       },
-      "filter_remaining": {
-        "name": "Filtr – pozostało"
+      "filter": {
+        "name": "Filtr – pozostały czas"
       },
-      "mop_remaining": {
-        "name": "Mop – pozostało"
+      "mop": {
+        "name": "Mop – pozostały czas"
       },
-      "sensors_remaining": {
-        "name": "Czujniki – do czyszczenia za"
+      "sensors": {
+        "name": "Czujniki – pozostały czas do czyszczenia"
+      },
+      "error": {
+        "name": "Błąd",
+        "state": {
+          "none": "Brak błędu",
+          "unknown": "Nieznany błąd",
+          "cr_six_axis_gyro_init_err": "Błąd inicjalizacji żyroskopu 6-osiowego",
+          "cr_lidar_init_err": "Błąd inicjalizacji lidaru",
+          "cr_lidar_read_err": "Nieprawidłowe dane z lidaru",
+          "cr_line_laser_lf_init_err": "Błąd inicjalizacji lasera liniowego (lewy przód)",
+          "cr_line_laser_lf_read_err": "Nieprawidłowe dane z lasera liniowego (lewy przód)",
+          "cr_line_laser_rf_init_err": "Błąd inicjalizacji lasera liniowego (prawy przód)",
+          "cr_line_laser_rf_read_err": "Nieprawidłowe dane z lasera liniowego (prawy przód)",
+          "cr_line_laser_r_init_err": "Błąd inicjalizacji lasera liniowego (prawy bok)",
+          "cr_line_laser_r_read_err": "Nieprawidłowe dane z lasera liniowego (prawy bok)",
+          "cr_imu_init_err": "Błąd inicjalizacji czujnika IMU",
+          "cr_imu_read_err": "Nieprawidłowe dane z czujnika IMU",
+          "cr_imu_not_calib": "Czujnik IMU nieskalibrowany",
+          "cr_bat_not_calib": "Napięcie baterii nieskalibrowane",
+          "cr_material_init_err": "Błąd inicjalizacji czujnika rodzaju podłoża",
+          "cr_material_read_err": "Nieprawidłowe dane z czujnika rodzaju podłoża",
+          "cr_camera_init_err": "Błąd inicjalizacji kamery RGB",
+          "cr_camera_read_err": "Błąd strumienia kamery RGB",
+          "cr_usart_err": "Błąd komunikacji szeregowej (USART)",
+          "cr_spi_err": "Błąd komunikacji SPI",
+          "cr_memory_err": "Błąd alokacji pamięci",
+          "cr_app_err": "Błąd oprogramowania",
+          "cr_voltameter_init_err": "Błąd inicjalizacji miernika baterii",
+          "cr_voltameter_read_err": "Błąd odczytu miernika baterii",
+          "cr_bat_high_temp_in": "Zbyt wysoka temperatura baterii podczas ładowania",
+          "cr_bat_low_temp_in": "Zbyt niska temperatura baterii podczas ładowania",
+          "cr_bat_high_temp_out": "Zbyt wysoka temperatura baterii podczas rozładowania",
+          "cr_bat_low_temp_out": "Zbyt niska temperatura baterii podczas rozładowania",
+          "cr_dock_solenoid_valve_err": "Awaria zaworu elektromagnetycznego stacji",
+          "cr_dock_heater_err": "Awaria grzałki stacji",
+          "cr_dock_electromagnet_err": "Awaria elektromagnesu stacji",
+          "cr_six_gyro_calib_err": "Kalibracja żyroskopu nieudana",
+          "cr_rtc_err": "Błąd zegara RTC",
+          "cr_mop_install_err": "Nie udało się zamontować tarczy mopa",
+          "cr_mop_uninstall_err": "Nie udało się zdjąć tarczy mopa",
+          "cr_dock_tray_motor_stall": "Zablokowany silnik tacy stacji",
+          "cr_water_box_pump_stall": "Zablokowana pompa zbiornika wody w robocie",
+          "cr_dock_water_pump_stall": "Zablokowana pompa uzupełniania wody w stacji",
+          "cr_dock_clean_pump_stall": "Zablokowana pompa czyszcząca stacji",
+          "cr_dock_dirty_pump_stall": "Zablokowana pompa brudnej wody stacji",
+          "cr_dock_dry_fan_stall": "Awaria wentylatora suszącego stacji",
+          "cr_dock_pump_sewage_fail": "Nie udało się odessać brudnej wody w stacji",
+          "cr_dock_app_err": "Błąd oprogramowania stacji",
+          "cr_fan_over_current": "Przeciążenie wentylatora ssącego",
+          "cr_water_box_comm_err": "Błąd komunikacji ze zbiornikiem wody",
+          "cr_mop_motor_over_heat": "Przegrzanie silnika mopa",
+          "cr_mop_motor_over_current": "Przeciążenie prądowe silnika mopa",
+          "cr_mop_motor_over_speed": "Przekroczona odchyłka prędkości silnika mopa",
+          "cr_mop_try_overload": "Przeciążenie tarczy mopa",
+          "cr_mop_try_lock": "Zablokowana tarcza mopa",
+          "cr_edge_brush_trapped": "Szczotka boczna jest owinięta",
+          "cr_roll_brush_twine": "Szczotka główna jest owinięta",
+          "cr_roll_brush_up_stuck": "Szczotka główna zablokowana w górze",
+          "cr_roll_brush_down_stuck": "Szczotka główna zablokowana na dole",
+          "cr_wheel_trapped": "Koło napędowe jest zablokowane (owinięte)",
+          "cr_mop_motor_stall": "Zablokowany silnik mopa (owinięty)",
+          "cr_dust_box_or_bag_unset": "Brak pojemnika lub worka na kurz",
+          "cr_wheel_suspended": "Koło napędowe uniesione",
+          "cr_dust_box_uncover": "Pokrywa pojemnika na kurz otwarta",
+          "cr_roll_brush_unsetup": "Brak szczotki głównej",
+          "cr_clean_water_box_unsetup": "Brak zbiornika czystej wody",
+          "cr_clean_water_box_empty": "Zbiornik czystej wody jest pusty",
+          "cr_clean_water_box_low": "Mało wody w zbiorniku czystej wody",
+          "cr_dirty_water_box_unsetup": "Brak zbiornika brudnej wody",
+          "cr_dirty_water_box_full": "Zbiornik brudnej wody jest pełny",
+          "cr_collision_bar_err": "Awaria zderzaka",
+          "cr_virtual_bump_err": "Błąd wirtualnego zderzenia",
+          "cr_lidar_shield_err": "Awaria osłony lidaru",
+          "cr_cliff_err": "Zabrudzony czujnik krawędzi (przeciwupadkowy)",
+          "cr_mop_try_drop": "Tarcza mopa odpadła",
+          "cr_right_lidar_cover": "Zasłonięty czujnik boczny",
+          "cr_lidar_cover_err": "Zasłonięty lidar",
+          "cr_mic_init_err": "Błąd inicjalizacji mikrofonu",
+          "cr_mic_read_err": "Nieprawidłowe dane z mikrofonu",
+          "cr_voice_read_write_err": "Błąd odczytu/zapisu modułu głosowego",
+          "cr_trapped": "Robot utknął",
+          "cr_fail_to_return_dock": "Nie udało się wrócić do stacji",
+          "cr_location_failure": "Nie udało się ustalić położenia",
+          "cr_dock_comm_err": "Błąd komunikacji ze stacją",
+          "cr_all_water_box_unsetup": "Brak obu zbiorników (czystej i brudnej wody)",
+          "cr_dock_pair_err": "Nie udało się sparować robota ze stacją"
+        }
       }
     },
     "select": {
-      "cleaning_mode": {
+      "sweep_mop_mode": {
         "name": "Tryb sprzątania",
         "state": {
-          "sweepAndMop": "Odkurzanie i mopowanie",
-          "sweepThenMop": "Najpierw odkurzanie, potem mopowanie",
+          "sweep_and_mop": "Odkurzanie i mopowanie jednocześnie",
+          "sweep_then_mop": "Najpierw odkurzanie, potem mopowanie",
           "sweep": "Tylko odkurzanie",
           "mop": "Tylko mopowanie"
         }
+      },
+      "fan_mode": {
+        "name": "Moc ssania",
+        "state": {
+          "quiet": "Cicho",
+          "normal": "Standardowo",
+          "strong": "Mocno",
+          "super": "Super"
+        }
+      },
+      "water_level": {
+        "name": "Ilość wody do mopowania",
+        "state": {
+          "low": "Mała",
+          "middle": "Średnia",
+          "high": "Duża"
+        }
+      }
+    },
+    "number": {
+      "clean_passes": {
+        "name": "Liczba przejść"
       }
     }
   },
   "services": {
     "clean_rooms": {
-      "name": "Sprzątaj wybrane pokoje",
-      "description": "Wysyła odkurzacz do wybranych pokoi z aktualnej mapy.",
+      "name": "Sprzątaj pokoje",
+      "description": "Uruchamia sprzątanie wybranych pokoi (numery lub nazwy z opcji integracji).",
       "fields": {
         "rooms": {
           "name": "Pokoje",
-          "description": "Numery pokoi albo nazwy ustawione w opcjach integracji, np. [86, 87] lub [\"Kuchnia\"]."
+          "description": "Lista numerów lub nazw pokoi, np. [86, 87] albo [\"Kuchnia\"]."
         }
       }
     }

@@ -1,17 +1,17 @@
 from __future__ import annotations
 
 import voluptuous as vol
+from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import config_validation as cv, entity_platform
 from homeassistant.components.vacuum import (
     StateVacuumEntity, VacuumActivity, VacuumEntityFeature,
 )
 
 from .const import (
-    CONF_ROOM_NAMES, DOMAIN, TASK_CLEANING, TASK_DOCKED, TASK_PAUSED, TASK_RETURNING, exception_text,
+    CONF_ROOM_NAMES, DOMAIN, TASK_CLEANING, TASK_DOCKED, TASK_PAUSED, TASK_RETURNING,
 )
-from homeassistant.exceptions import HomeAssistantError
-
 from .entity import EzvizVacuumEntity, PyEzvizError, ezviz_error
+from .errors import error_text
 
 
 async def async_setup_entry(hass, entry, async_add_entities):
@@ -52,6 +52,10 @@ class EzvizVacuum(EzvizVacuumEntity, StateVacuumEntity):
         return parse_room_names(self._entry.options.get(CONF_ROOM_NAMES, ""))
 
     @property
+    def _room_label(self) -> str:
+        return "Pokój" if str(self.hass.config.language).startswith("pl") else "Room"
+
+    @property
     def _room_ids(self) -> list[int]:
         maps = self._feature.get("SweeperMapMgr", {}).get("RoomCustomCleanCfg", [])
         return [int(r["roomID"]) for m in maps for r in m.get("room", [])]
@@ -81,10 +85,10 @@ class EzvizVacuum(EzvizVacuumEntity, StateVacuumEntity):
         task = self._task
         return {
             "task_state": task.get("taskState"),
-            "exception": exception_text(task.get("exception")),
-            "exception_code": task.get("exception") or None,
+            "exception": task.get("exception") or None,
+            "error": error_text(task.get("exception"), self.hass.config.language),
             "charging": task.get("inCharging"),
-            "rooms": {rid: self._names.get(rid, f"pokój {rid}") for rid in self._room_ids},
+            "rooms": {rid: self._names.get(rid, f"{self._room_label} {rid}") for rid in self._room_ids},
         }
 
     async def _run(self, func, *args, action: str = "") -> None:
@@ -121,5 +125,5 @@ class EzvizVacuum(EzvizVacuumEntity, StateVacuumEntity):
             elif str(r).lower() in by_name:
                 ids.append(by_name[str(r).lower()])
             else:
-                raise HomeAssistantError(translation_domain=DOMAIN, translation_key="unknown_room", translation_placeholders={"room": str(r)})
+                raise ServiceValidationError(translation_domain=DOMAIN, translation_key="unknown_room", translation_placeholders={"room": str(r)})
         await self._run(self.coordinator.api.clean_rooms, ids, action="sprzątanie pokoi")
